@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Http vs webSocket-Users</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>Users-HTTP VS WebSocke</h1>
+    <div class="action">
+        <button onclick="loadUsers()">Load Users (HTTP)</button>
+        <button onclick="addUserHttp()">add Users (HTTP)</button>
+        <button  style="background-color: rgb(148, 94, 41);" onclick="addUserwebsocket()">add Users (WebSocket)</button>
+        <button  style="background-color: rgb(133, 106, 80);" onclick="addUsersocketIO()">add Users (Socket_IO)</button>
+        
+    </div>
+    <table>
+        <thead>
+            <th>Name</th>
+            <th>Email</th>
+        </thead>
+        <tbody id="userstable">
+        </tbody>
+    </table>
+    <!-- <p class="note">
+        Broun rows =real-time update via WebSocket (no refresh)
+    </p> -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>

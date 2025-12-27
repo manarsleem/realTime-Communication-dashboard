@@ -1,0 +1,39 @@
+const mongoose = require("mongoose");
+const bcrypt=require("bcrypt")
+const userSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: [true, "Name is required"],
+    },
+    email: {
+      type: String,
+      required: [true, "Email is required"],
+      unique: true,
+    },
+    password: {
+      type: String,
+      required: [true, "Password is required"],
+    },
+    role:{
+      type: String,
+      enum:["admin","editor","user"],
+      default:"user"
+    }
+  },
+  { timestamps: true }
+);
+
+//const bcrypt=require("bcrypt")
+const SALT_ROUNDS=10;
+
+userSchema.pre("save",async function (){
+    if(!this.isModified("password"))return ;
+    this.password=await bcrypt.hash(this.password, SALT_ROUNDS);
+});
+
+userSchema.methods.comparePassword=async function (password) {
+return await bcrypt.compare(password,this.password);    
+};
+
+module.exports = mongoose.model("User", userSchema);
